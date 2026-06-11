@@ -1,0 +1,22 @@
+{"properties": [
+  {
+    "name": "app.rabbitmq.exchange",
+    "type": "java.lang.String",
+    "description": "A description for 'app.rabbitmq.exchange'"
+  },
+  {
+    "name": "app.rabbitmq.routingkey",
+    "type": "java.lang.String",
+    "description": "A description for 'app.rabbitmq.routingkey'"
+  },
+  {
+    "name": "app.rabbitmq.queue",
+    "type": "java.lang.String",
+    "description": "A description for 'app.rabbitmq.queue'"
+  },
+  {
+    "name": "jwt.secret-key",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.secret-key'"
+  }
+]}

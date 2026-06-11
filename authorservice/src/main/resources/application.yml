@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: authorservice
+  datasource:
+    url: jdbc:mysql://localhost:3306/author_service?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update  
+    show-sql: true
+  rabbitmq:
+      host: localhost
+      port: 5672
+      username: guest
+      password: guest
+
+jwt:
+  secret-key: 3fD9kLz8vB1qWzYxJmN7tQpRrUuXyZ0aBcDeFgHiJkLmNoPqRsTuVwXyZ1234567890ABCD
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+app:
+  rabbitmq:
+    exchange: user.exchange
+    routingkey: user.created
+    queue: user.created.queue

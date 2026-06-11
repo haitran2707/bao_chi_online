@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: apigateway
+
+  cloud:
+    gateway:
+      routes: 
+        # Admin route    
+        - id: userservice-admin
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/admin/users/**
+        - id: userservice-auth
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/auth/login/**
+        # Client route
+        - id: userservice-client
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/client/users/**
+        - id: authorservice
+          uri: lb://AUTHORSERVICE
+          predicates:
+            - Path=/authors/**
+        - id: commentservice
+          uri: lb://COMMENTSERVICE
+          predicates:
+            - Path=/comments/**
+        - id: commentservice-article
+          uri: lb://COMMENTSERVICE
+          predicates:
+            - Path=article/*/comments/**
+        - id: articleservice
+          uri: lb://ARTICLESERVICE
+          predicates:
+            - Path=/categories/*/articles/**,/articles/*/blocks/**,/article-tags/**,/categories/**,/related-articles/**,/tags/**
+        - id: mediaservice
+          uri: lb://MEDIASERVICE
+          predicates:
+            - Path=/media/**
+          
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: 3fD9kLz8vB1qWzYxJmN7tQpRrUuXyZ0aBcDeFgHiJkLmNoPqRsTuVwXyZ1234567890ABCD
